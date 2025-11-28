@@ -1,0 +1,388 @@
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="/" class="site-logo">
+          {%- if settings.logo -%}
+            <img src="{{ settings.logo | image_url: width: 200 }}" alt="{{ shop.name }}" width="200" height="auto">
+          {%- else -%}
+            <h1 class="site-title">{{ shop.name }}</h1>
+          {%- endif -%}
+        </a>
+      </div>
+      
+      <nav class="main-navigation" role="navigation">
+        <ul class="nav-list">
+          {%- for link in linklists.main-menu.links -%}
+            <li class="nav-item">
+              <a href="{{ link.url }}" class="nav-link{% if link.active %} active{% endif %}">
+                {{ link.title }}
+              </a>
+              {%- if link.links.size > 0 -%}
+                <ul class="dropdown">
+                  {%- for child_link in link.links -%}
+                    <li class="dropdown-item">
+                      <a href="{{ child_link.url }}" class="dropdown-link">
+                        {{ child_link.title }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+      
+      <div class="header-right">
+        <div class="header-actions">
+          <button class="search-toggle" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+          
+          <a href="/account" class="account-link" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+          
+          <a href="/cart" class="cart-link" aria-label="Cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 2L6 6H3L5 20H19L21 6H18L15 2H9Z"></path>
+              <path d="M9 10V14"></path>
+              <path d="M15 10V14"></path>
+            </svg>
+            <span class="cart-count" id="CartCount">
+              {%- if cart.item_count > 0 -%}
+                {{ cart.item_count }}
+              {%- endif -%}
+            </span>
+          </a>
+        </div>
+        
+        <button class="mobile-menu-toggle" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mobile-navigation">
+    <div class="mobile-menu-inner">
+      <button class="mobile-menu-close" aria-label="Close menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      
+      <nav class="mobile-nav">
+        <ul class="mobile-nav-list">
+          {%- for link in linklists.main-menu.links -%}
+            <li class="mobile-nav-item">
+              <a href="{{ link.url }}" class="mobile-nav-link{% if link.active %} active{% endif %}">
+                {{ link.title }}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+.site-header {
+  background-color: var(--color-background);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.site-logo {
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.site-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.main-navigation {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .main-navigation {
+    display: block;
+  }
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 30px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: 500;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-primary);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search-toggle,
+.account-link,
+.cart-link {
+  background: none;
+  border: none;
+  color: var(--color-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  position: relative;
+}
+
+.search-toggle:hover,
+.account-link:hover,
+.cart-link:hover {
+  background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  color: var(--color-primary);
+}
+
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: var(--color-primary);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-menu-toggle {
+  display: flex;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  gap: 3px;
+}
+
+.mobile-menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background-color: var(--color-text);
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  .mobile-menu-toggle {
+    display: none;
+  }
+}
+
+.mobile-navigation {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 80%;
+  max-width: 400px;
+  height: 100vh;
+  background-color: var(--color-background);
+  box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+  transition: right 0.3s ease;
+  z-index: 1000;
+}
+
+.mobile-navigation.active {
+  right: 0;
+}
+
+.mobile-menu-inner {
+  padding: 30px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.mobile-menu-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text);
+}
+
+.mobile-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 60px 0 0 0;
+}
+
+.mobile-nav-item {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 15px 0;
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: 18px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+  color: var(--color-primary);
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--color-background);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  padding: 10px 0;
+  min-width: 200px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.nav-item:hover .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-item {
+  list-style: none;
+}
+
+.dropdown-link {
+  display: block;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.dropdown-link:hover {
+  background-color: color-mix(in srgb, var(--color-primary) 5%, transparent);
+  color: var(--color-primary);
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+  const mobileNavigation = document.querySelector('.mobile-navigation');
+  const mobileMenuClose = document.querySelector('.mobile-menu-close');
+  
+  if (mobileMenuToggle && mobileNavigation) {
+    mobileMenuToggle.addEventListener('click', function() {
+      mobileNavigation.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+  }
+  
+  if (mobileMenuClose && mobileNavigation) {
+    mobileMenuClose.addEventListener('click', function() {
+      mobileNavigation.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+  }
+  
+  // Close mobile menu when clicking outside
+  document.addEventListener('click', function(event) {
+    if (mobileNavigation && mobileNavigation.classList.contains('active')) {
+      if (!mobileNavigation.contains(event.target) && !mobileMenuToggle.contains(event.target)) {
+        mobileNavigation.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+  });
+  
+  // Update cart count
+  document.addEventListener('cart:updated', function(event) {
+    const cartCount = document.getElementById('CartCount');
+    if (cartCount && event.detail.item_count) {
+      cartCount.textContent = event.detail.item_count;
+      cartCount.style.display = 'flex';
+    }
+  });
+});
+</script>

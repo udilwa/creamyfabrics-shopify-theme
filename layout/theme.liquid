@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_primary }}">
+  
+  {%- if request.page_type == 'product' -%}
+    <title>{{ product.title | strip_html }} | {{ shop.name }}</title>
+    <meta name="description" content="{{ product.description | strip_html | truncatewords: 155 }}">
+  {%- elsif request.page_type == 'collection' -%}
+    <title>{{ collection.title | strip_html }} | {{ shop.name }}</title>
+    <meta name="description" content="{{ collection.description | strip_html | truncatewords: 155 }}">
+  {%- else -%}
+    <title>{{ page_title | strip_html }} | {{ shop.name }}</title>
+    <meta name="description" content="{{ page_description | strip_html | truncatewords: 155 }}">
+  {%- endif -%}
+  
+  {{ content_for_header }}
+  
+  <!-- Theme CSS -->
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {{ 'responsive.css' | asset_url | stylesheet_tag }}
+  
+  <!-- Critical CSS inline -->
+  <style>
+    :root {
+      --color-primary: {{ settings.color_primary }};
+      --color-secondary: {{ settings.color_secondary }};
+      --color-accent: {{ settings.color_accent }};
+      --color-background: {{ settings.color_background }};
+      --color-text: {{ settings.color_text }};
+      --font-primary: {{ settings.font_primary | default: 'Inter, system-ui, -apple-system, sans-serif' }};
+      --font-secondary: {{ settings.font_secondary | default: 'Georgia, serif' }};
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: var(--font-primary);
+      color: var(--color-text);
+      background-color: var(--color-background);
+      line-height: 1.6;
+    }
+    
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+    
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: color-mix(in srgb, var(--color-primary) 90%, black);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+
+<body class="template-{{ request.page_type | handle }}">
+  {%- section 'header' -%}
+  
+  <main id="MainContent" role="main">
+    {{ content_for_layout }}
+  </main>
+  
+  {%- section 'footer' -%}
+  
+  <!-- Theme JavaScript -->
+  {{ 'theme.js' | asset_url | script_tag }}
+  
+  <!-- Cart functionality -->
+  <script>
+    window.cart = {
+      addItem: function(variantId, quantity, properties) {
+        return fetch('/cart/add.js', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            items: [{
+              id: variantId,
+              quantity: quantity || 1,
+              properties: properties || {}
+            }]
+          })
+        })
+        .then(response => response.json())
+        .then(data => {
+          document.dispatchEvent(new CustomEvent('cart:updated', { detail: data }));
+          return data;
+        });
+      },
+      
+      updateItem: function(variantId, quantity) {
+        return fetch('/cart/update.js', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            updates: {
+              [variantId]: quantity
+            }
+          })
+        })
+        .then(response => response.json())
+        .then(data => {
+          document.dispatchEvent(new CustomEvent('cart:updated', { detail: data }));
+          return data;
+        });
+      }
+    };
+  </script>
+  
+  <!-- Performance Optimization -->
+  {{ 'performance.js' | asset_url | script_tag }}
+</body>
+</html>

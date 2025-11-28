@@ -1,0 +1,232 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Creamy Fabrics",
+    "theme_author": "Theme Developer",
+    "theme_version": "1.0.0"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Brand Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary Color",
+        "default": "#F4C2C2"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "Secondary Color",
+        "default": "#F5E6D3"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent Color",
+        "default": "#2C2C2C"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background Color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text Color",
+        "default": "#2C2C2C"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale Banner Color",
+        "default": "#FF0000"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Fonts"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_primary",
+        "label": "Primary Font",
+        "default": "inter_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_secondary",
+        "label": "Secondary Font",
+        "default": "georgia_n4"
+      },
+      {
+        "type": "range",
+        "id": "font_size_base",
+        "label": "Base Font Size",
+        "min": 14,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      }
+    ]
+  },
+  {
+    "name": "Homepage",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Hero Banner"
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_image_1",
+        "label": "Hero Image 1"
+      },
+      {
+        "type": "text",
+        "id": "hero_title_1",
+        "label": "Hero Title 1",
+        "default": "Premium Textilien"
+      },
+      {
+        "type": "text",
+        "id": "hero_subtitle_1",
+        "label": "Hero Subtitle 1",
+        "default": "Entdecken Sie unsere exklusiven Stoffe"
+      },
+      {
+        "type": "url",
+        "id": "hero_link_1",
+        "label": "Hero Link 1"
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_image_2",
+        "label": "Hero Image 2"
+      },
+      {
+        "type": "text",
+        "id": "hero_title_2",
+        "label": "Hero Title 2",
+        "default": "Neue Kollektion"
+      },
+      {
+        "type": "text",
+        "id": "hero_subtitle_2",
+        "label": "Hero Subtitle 2",
+        "default": "Trendige Stoffe für Ihre Kreationen"
+      },
+      {
+        "type": "url",
+        "id": "hero_link_2",
+        "label": "Hero Link 2"
+      },
+      {
+        "type": "range",
+        "id": "hero_slideshow_speed",
+        "label": "Slideshow Speed (ms)",
+        "min": 2000,
+        "max": 8000,
+        "step": 500,
+        "default": 3000
+      },
+      {
+        "type": "header",
+        "content": "Sale Banner"
+      },
+      {
+        "type": "checkbox",
+        "id": "sale_banner_enabled",
+        "label": "Enable Sale Banner",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "sale_banner_text",
+        "label": "Sale Banner Text",
+        "default": "BIS ZU 50% RABATT"
+      },
+      {
+        "type": "date",
+        "id": "sale_end_date",
+        "label": "Sale End Date"
+      },
+      {
+        "type": "url",
+        "id": "sale_banner_link",
+        "label": "Sale Banner Link"
+      }
+    ]
+  },
+  {
+    "name": "Product Grid",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Product Listing Settings"
+      },
+      {
+        "type": "range",
+        "id": "products_per_row_desktop",
+        "label": "Products per row (Desktop)",
+        "min": 2,
+        "max": 6,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "products_per_row_tablet",
+        "label": "Products per row (Tablet)",
+        "min": 2,
+        "max": 4,
+        "step": 1,
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "products_per_row_mobile",
+        "label": "Products per row (Mobile)",
+        "min": 1,
+        "max": 2,
+        "step": 1,
+        "default": 1
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Social Links"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest",
+        "label": "Pinterest URL"
+      }
+    ]
+  }
+]

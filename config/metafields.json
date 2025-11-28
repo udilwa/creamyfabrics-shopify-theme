@@ -1,0 +1,429 @@
+{
+  "product": [
+    {
+      "namespace": "theme_custom",
+      "key": "color_options",
+      "type": "list.color",
+      "name": "Available Colors",
+      "description": "List of available colors for this product",
+      "validation": {
+        "min_length": 1,
+        "max_length": 10
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "fabric_texture",
+      "type": "single_line_text_field",
+      "name": "Fabric Texture",
+      "description": "Description of the fabric texture (e.g., soft, rough, smooth, textured)",
+      "validation": {
+        "max_length": 100
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "material_composition",
+      "type": "multi_line_text_field",
+      "name": "Material Composition",
+      "description": "Detailed material composition breakdown",
+      "validation": {
+        "max_length": 500
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "care_instructions",
+      "type": "multi_line_text_field",
+      "name": "Care Instructions",
+      "description": "Washing and care instructions for the fabric",
+      "validation": {
+        "max_length": 1000
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "fabric_weight",
+      "type": "number_integer",
+      "name": "Fabric Weight",
+      "description": "Weight of the fabric in grams per square meter (GSM)",
+      "validation": {
+        "min": 50,
+        "max": 1000
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "fabric_width",
+      "type": "number_decimal",
+      "name": "Fabric Width",
+      "description": "Width of the fabric in centimeters",
+      "validation": {
+        "min": 50,
+        "max": 300
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "country_of_origin",
+      "type": "single_line_text_field",
+      "name": "Country of Origin",
+      "description": "Country where the fabric was manufactured",
+      "validation": {
+        "max_length": 50
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "season",
+      "type": "list.single_line_text_field",
+      "name": "Season",
+      "description": "Seasons this fabric is suitable for",
+      "validation": {
+        "options": ["Spring", "Summer", "Fall", "Winter", "All Seasons"],
+        "max_length": 4
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "pattern_type",
+      "type": "single_line_text_field",
+      "name": "Pattern Type",
+      "description": "Type of pattern (solid, striped, floral, geometric, etc.)",
+      "validation": {
+        "max_length": 50
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "transparency",
+      "type": "single_line_text_field",
+      "name": "Transparency",
+      "description": "Transparency level (opaque, semi-transparent, transparent)",
+      "validation": {
+        "options": ["Opaque", "Semi-transparent", "Transparent"]
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "stretch_percentage",
+      "type": "number_integer",
+      "name": "Stretch Percentage",
+      "description": "Percentage of stretch in the fabric (0-100)",
+      "validation": {
+        "min": 0,
+        "max": 100
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "suitable_for",
+      "type": "list.single_line_text_field",
+      "name": "Suitable For",
+      "description": "Types of garments this fabric is suitable for",
+      "validation": {
+        "options": [
+          "Dresses",
+          "Tops",
+          "Pants",
+          "Skirts",
+          "Jackets",
+          "Suits",
+          "Activewear",
+          "Loungewear",
+          "Children's Clothing",
+          "Home Decor",
+          "Upholstery",
+          "Curtains"
+        ],
+        "max_length": 10
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "eco_friendly",
+      "type": "boolean",
+      "name": "Eco-Friendly",
+      "description": "Whether this fabric is environmentally friendly or sustainable"
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "certifications",
+      "type": "list.single_line_text_field",
+      "name": "Certifications",
+      "description": "Environmental or quality certifications (GOTS, OEKO-TEX, etc.)",
+      "validation": {
+        "max_length": 5
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "featured_video_url",
+      "type": "url",
+      "name": "Featured Video URL",
+      "description": "URL of a video showcasing this fabric (YouTube, Vimeo, etc.)"
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "size_guide_image",
+      "type": "file_reference",
+      "name": "Size Guide Image",
+      "description": "Image showing size guide or measurement chart"
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "swatch_image",
+      "type": "file_reference",
+      "name": "Swatch Image",
+      "description": "Close-up image of fabric swatch for texture detail"
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "alternative_images",
+      "type": "list.file_reference",
+      "name": "Alternative Images",
+      "description": "Additional images showing different angles or uses",
+      "validation": {
+        "max_length": 8
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "shipping_info",
+      "type": "multi_line_text_field",
+      "name": "Shipping Information",
+      "description": "Special shipping information for this product",
+      "validation": {
+        "max_length": 500
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "return_policy",
+      "type": "multi_line_text_field",
+      "name": "Return Policy",
+      "description": "Specific return policy for this product",
+      "validation": {
+        "max_length": 500
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "bulk_discount_tiers",
+      "type": "json",
+      "name": "Bulk Discount Tiers",
+      "description": "JSON object defining bulk discount tiers",
+      "validation": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "min_quantity": { "type": "number" },
+              "discount_percentage": { "type": "number" }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "collection": [
+    {
+      "namespace": "theme_custom",
+      "key": "hero_image",
+      "type": "file_reference",
+      "name": "Hero Image",
+      "description": "Hero image for collection page"
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "hero_title",
+      "type": "single_line_text_field",
+      "name": "Hero Title",
+      "description": "Title text for collection hero section",
+      "validation": {
+        "max_length": 100
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "hero_subtitle",
+      "type": "single_line_text_field",
+      "name": "Hero Subtitle",
+      "description": "Subtitle text for collection hero section",
+      "validation": {
+        "max_length": 200
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "display_style",
+      "type": "single_line_text_field",
+      "name": "Display Style",
+      "description": "How products should be displayed in this collection",
+      "validation": {
+        "options": ["Grid", "List", "Masonry", "Carousel"]
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "products_per_row",
+      "type": "number_integer",
+      "name": "Products Per Row",
+      "description": "Number of products to show per row",
+      "validation": {
+        "min": 2,
+        "max": 6
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "enable_filters",
+      "type": "boolean",
+      "name": "Enable Filters",
+      "description": "Enable filtering options for this collection"
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "filter_options",
+      "type": "list.single_line_text_field",
+      "name": "Filter Options",
+      "description": "Available filter options for this collection",
+      "validation": {
+        "options": ["Color", "Size", "Price", "Material", "Pattern", "Season"],
+        "max_length": 6
+      }
+    }
+  ],
+  "company": [
+    {
+      "namespace": "theme_custom",
+      "key": "about_us",
+      "type": "multi_line_text_field",
+      "name": "About Us",
+      "description": "Company description for about page",
+      "validation": {
+        "max_length": 2000
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "contact_email",
+      "type": "single_line_text_field",
+      "name": "Contact Email",
+      "description": "Primary contact email address",
+      "validation": {
+        "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "contact_phone",
+      "type": "single_line_text_field",
+      "name": "Contact Phone",
+      "description": "Primary contact phone number",
+      "validation": {
+        "max_length": 20
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "business_hours",
+      "type": "json",
+      "name": "Business Hours",
+      "description": "JSON object defining business hours",
+      "validation": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "monday": { "type": "string" },
+            "tuesday": { "type": "string" },
+            "wednesday": { "type": "string" },
+            "thursday": { "type": "string" },
+            "friday": { "type": "string" },
+            "saturday": { "type": "string" },
+            "sunday": { "type": "string" }
+          }
+        }
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "social_media_links",
+      "type": "json",
+      "name": "Social Media Links",
+      "description": "JSON object containing social media URLs",
+      "validation": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "facebook": { "type": "string", "format": "uri" },
+            "instagram": { "type": "string", "format": "uri" },
+            "twitter": { "type": "string", "format": "uri" },
+            "pinterest": { "type": "string", "format": "uri" },
+            "youtube": { "type": "string", "format": "uri" }
+          }
+        }
+      }
+    }
+  ],
+  "shop": [
+    {
+      "namespace": "theme_custom",
+      "key": "announcement_bar_text",
+      "type": "single_line_text_field",
+      "name": "Announcement Bar Text",
+      "description": "Text for the announcement bar at the top of the site",
+      "validation": {
+        "max_length": 200
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "announcement_bar_link",
+      "type": "url",
+      "name": "Announcement Bar Link",
+      "description": "URL for the announcement bar link"
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "shipping_policy",
+      "type": "multi_line_text_field",
+      "name": "Shipping Policy",
+      "description": "Store-wide shipping policy information",
+      "validation": {
+        "max_length": 2000
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "return_policy",
+      "type": "multi_line_text_field",
+      "name": "Return Policy",
+      "description": "Store-wide return policy information",
+      "validation": {
+        "max_length": 2000
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "privacy_policy",
+      "type": "multi_line_text_field",
+      "name": "Privacy Policy",
+      "description": "Store privacy policy",
+      "validation": {
+        "max_length": 5000
+      }
+    },
+    {
+      "namespace": "theme_custom",
+      "key": "terms_of_service",
+      "type": "multi_line_text_field",
+      "name": "Terms of Service",
+      "description": "Store terms of service",
+      "validation": {
+        "max_length": 5000
+      }
+    }
+  ]
+}

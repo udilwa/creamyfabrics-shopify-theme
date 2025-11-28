@@ -1,0 +1,193 @@
+<section class="sale-banner">
+  <div class="container">
+    <div class="sale-banner-content">
+      <div class="sale-text">
+        <h3 class="sale-title">{{ settings.sale_banner_text }}</h3>
+        {%- if settings.sale_end_date -%}
+          <div class="countdown-timer" data-end-date="{{ settings.sale_end_date }}">
+            <span class="countdown-item">
+              <span class="countdown-number" id="days">00</span>
+              <span class="countdown-label">Tage</span>
+            </span>
+            <span class="countdown-separator">:</span>
+            <span class="countdown-item">
+              <span class="countdown-number" id="hours">00</span>
+              <span class="countdown-label">Stunden</span>
+            </span>
+            <span class="countdown-separator">:</span>
+            <span class="countdown-item">
+              <span class="countdown-number" id="minutes">00</span>
+              <span class="countdown-label">Minuten</span>
+            </span>
+            <span class="countdown-separator">:</span>
+            <span class="countdown-item">
+              <span class="countdown-number" id="seconds">00</span>
+              <span class="countdown-label">Sekunden</span>
+            </span>
+          </div>
+        {%- endif -%}
+      </div>
+      {%- if settings.sale_banner_link -%}
+        <a href="{{ settings.sale_banner_link }}" class="btn btn-sale">
+          Jetzt shoppen
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<style>
+.sale-banner {
+  background-color: {{ settings.color_sale }};
+  color: white;
+  padding: 40px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.sale-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.sale-banner-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.sale-title {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 700;
+  margin: 0 0 20px 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.countdown-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-primary);
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+}
+
+.countdown-number {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.countdown-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.countdown-separator {
+  font-size: 2rem;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.btn-sale {
+  background-color: white;
+  color: {{ settings.color_sale }};
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 15px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btn-sale:hover {
+  background-color: #f8f8f8;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 768px) {
+  .sale-banner {
+    padding: 30px 0;
+  }
+  
+  .countdown-timer {
+    gap: 5px;
+  }
+  
+  .countdown-item {
+    min-width: 45px;
+  }
+  
+  .countdown-number {
+    font-size: 1.5rem;
+  }
+  
+  .countdown-label {
+    font-size: 0.7rem;
+  }
+  
+  .countdown-separator {
+    font-size: 1.5rem;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const countdownElement = document.querySelector('.countdown-timer');
+  
+  if (countdownElement) {
+    const endDate = new Date(countdownElement.dataset.endDate).getTime();
+    
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = endDate - now;
+      
+      if (distance < 0) {
+        // Timer expired
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+      
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+    
+    // Update immediately and then every second
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  }
+});
+</script>
